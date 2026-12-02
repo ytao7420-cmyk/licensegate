@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LicenseGate — GenLayer license compatibility oracle</title>
+    <meta
+      name="description"
+      content="A Studionet Intelligent Contract that lets GenLayer validators fetch two public license texts and settle compatibility by consensus. Not legal advice."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230e1a14' width='32' height='32' rx='6'/%3E%3Cpath fill='%23d4a056' d='M8 8h16v3H8zm0 6h10v2H8zm0 5h16v2H8z'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <header class="hero">
+        <p class="eyebrow">GenLayer Studionet · chain 61999</p>
+        <h1>LicenseGate</h1>
+        <p class="lede">
+          An inbound-license oracle. A case freezes two public https sources and a stated use.
+          Validators independently render those pages and reach Optimistic Democracy consensus
+          on whether the texts are <em>compatible</em>, <em>incompatible</em>, or
+          <em>unclear</em>. The contract stores that verdict — it does not look up a license-name
+          matrix, and a model is not asked merely to explain a precomputed result.
+        </p>
+        <p class="disclaimer">
+          This is an evidence reading of public texts, not legal advice, not a license, and not a
+          professional opinion.
+        </p>
+      </header>
+
+      <section class="status-row" aria-label="Live deployment">
+        <article>
+          <h2>Live contract</h2>
+          <p id="contract-address" class="mono">Loading…</p>
+          <p id="deploy-tx" class="meta"></p>
+        </article>
+        <article>
+          <h2>On-chain owner</h2>
+          <p id="owner-address" class="mono">Reading Studionet…</p>
+          <p id="case-count" class="meta"></p>
+        </article>
+        <article>
+          <h2>Network</h2>
+          <p class="mono">studionet · 61999</p>
+          <p class="meta"><a id="explorer-link" href="https://explorer-studio.genlayer.com" rel="noopener">Explorer</a> · RPC <span class="mono">studio.genlayer.com/api</span></p>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Settled cases</h2>
+          <p>Live read-back from the deployed contract, with the write transactions that executed the consensus path.</p>
+        </div>
+        <div id="case-list" class="cases"><p class="meta">Loading live state…</p></div>
+      </section>
+
+      <section class="architecture">
+        <div class="section-head">
+          <h2>How consensus determines the result</h2>
+          <p>
+            This project was designed against the #41 rejection of Git Escrow Court: a qualifying
+            contract needs meaningful GenLayer consensus to evaluate evidence and determine the
+            result, not a deterministic check with optional commentary.
+          </p>
+        </div>
+        <figure class="diagram" aria-label="Architecture diagram">
+          <svg viewBox="0 0 980 260" role="img">
+            <rect class="d-box" x="20" y="70" width="170" height="120" rx="10" />
+            <text x="105" y="122" text-anchor="middle">Caller</text>
+            <text x="105" y="146" text-anchor="middle" class="d-sub">open_case / adjudicate</text>
+
+            <rect class="d-box" x="250" y="70" width="200" height="120" rx="10" />
+            <text x="350" y="114" text-anchor="middle">LicenseGate</text>
+            <text x="350" y="138" text-anchor="middle" class="d-sub">stores only the agreed</text>
+            <text x="350" y="158" text-anchor="middle" class="d-sub">verdict and quotes</text>
+
+            <rect class="d-box d-accent" x="510" y="30" width="230" height="200" rx="10" />
+            <text x="625" y="80" text-anchor="middle">Validators</text>
+            <text x="625" y="108" text-anchor="middle" class="d-sub">web.render each source</text>
+            <text x="625" y="128" text-anchor="middle" class="d-sub">exec_prompt a decision</text>
+            <text x="625" y="148" text-anchor="middle" class="d-sub">prompt_comparative</text>
+            <text x="625" y="168" text-anchor="middle" class="d-sub">verdict must match</text>
+
+            <rect class="d-box" x="790" y="70" width="170" height="120" rx="10" />
+            <text x="875" y="122" text-anchor="middle">Public sources</text>
+            <text x="875" y="146" text-anchor="middle" class="d-sub">official license pages</text>
+
+            <path class="d-arrow" d="M190 130 H250" />
+            <path class="d-arrow" d="M450 130 H510" />
+            <path class="d-arrow" d="M740 130 H790" />
+          </svg>
+        </figure>
+        <ol class="steps">
+          <li><strong>Open.</strong> Anyone can freeze two distinct https URLs and a use context. The case is <code>OPEN</code> with an empty verdict.</li>
+          <li><strong>Adjudicate.</strong> Leader and validators each render the pages, then an LLM decision is compared with <code>gl.eq_principle.prompt_comparative</code>. The verdict field must be identical.</li>
+          <li><strong>Settle.</strong> The agreed JSON is parsed only after consensus. <code>SETTLED</code> status and the verdict are written from that payload, never from a hardcoded MIT/Apache/GPL table.</li>
+        </ol>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Reproduce</h2>
+        </div>
+        <pre class="code"><code>git clone https://github.com/ytao7420-cmyk/licensegate.git
+cd licensegate
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+npm install
+npm test
+npm run build</code></pre>
+        <p class="meta">
+          Source:
+          <a href="https://github.com/ytao7420-cmyk/licensegate" rel="noopener">github.com/ytao7420-cmyk/licensegate</a>
+          · Contract:
+          <code>contracts/license_gate.py</code>
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          LicenseGate is an independent builder project on GenLayer Studionet. It is not a GenLayer
+          Foundation product and does not provide legal advice.
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

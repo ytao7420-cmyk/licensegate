@@ -1,0 +1,55 @@
+{
+  "contribution_type": 41,
+  "portal": "https://portal.genlayer.foundation/submit-contribution/",
+  "ready_to_paste": {
+    "project_name": "LicenseGate",
+    "main_tag": "Intelligent Contracts",
+    "main_tag_note": "Best available topical label. Confirm the Portal dropdown before submitting; do not invent a missing option.",
+    "intro": "A Studionet oracle: validators fetch two public license pages and settle compatibility by consensus. The stored verdict is that result, not a license-name matrix. Not legal advice.",
+    "description": "LicenseGate settles inbound open-source license compatibility from live web sources on GenLayer.\n\nA case freezes two https pages and a stated use. Validators render those pages, decide, and agree through gl.eq_principle.prompt_comparative. The contract stores only the agreed COMPATIBLE, INCOMPATIBLE, or UNCLEAR verdict. It does not map SPDX names to an outcome, and a model is not used only to explain a precomputed result.\n\nStudionet 61999 contract 0xe2c275f3078F48099c749Bedd00ef68F0046c296. Deploy 0x0f190cf63739d6b5b56e4cc5b250ec5ba8a54fad0cdca6c0e0e983f8ad048ea5: FINALIZED, MAJORITY_AGREE, leader SUCCESS.\n\nLive read-back: lg-1 MIT+Apache-2.0 SETTLED COMPATIBLE (0x12da7a3612c09222b6081d7b8dbcc024f6d8b1281f5eca52b5fa6d97edf234c4). lg-2 MIT+GPL-3.0-only SETTLED INCOMPATIBLE (0x23ed3f536e09e72fe528a7b86677e08e67cbe5e5054142e7c072e18d48e92fc5). Both writes FINALIZED, MAJORITY_AGREE, leader SUCCESS.\n\nNot legal advice. Repo ytao7420-cmyk/licensegate. Site https://licensegate.vercel.app.",
+    "website": "https://licensegate.vercel.app",
+    "github_repository": "https://github.com/ytao7420-cmyk/licensegate",
+    "how_to_steps": "1. Open https://licensegate.vercel.app anonymously. Confirm chain 61999 and contract 0xe2c275f3078F48099c749Bedd00ef68F0046c296.\n2. Confirm live cases lg-1 (COMPATIBLE) and lg-2 (INCOMPATIBLE) load from Studionet.\n3. Open the consensus write links and confirm FINALIZED / MAJORITY_AGREE.\n4. Open https://github.com/ytao7420-cmyk/licensegate and read contracts/license_gate.py: adjudicate uses web.render, exec_prompt, and prompt_comparative; the stored verdict comes from that agreed JSON.\n5. Reproduce tests: python3 -m unittest discover -s tests -p 'test_*.py' -v and npm test.",
+    "expected_verification_results": "The site returns HTTP 200 without a login wall, shows the live contract and both SETTLED verdicts from Studionet read-back, and the two adjudicate transactions are FINALIZED with MAJORITY_AGREE and leader SUCCESS. The contract source has no license-name matrix.",
+    "contract_explorer": "https://explorer-studio.genlayer.com/address/0xe2c275f3078F48099c749Bedd00ef68F0046c296"
+  },
+  "character_counts": {
+    "intro": {
+      "chars": 180,
+      "limit": 180,
+      "remaining": 0,
+      "within_limit": true
+    },
+    "description": {
+      "chars": 995,
+      "limit": 1000,
+      "remaining": 5,
+      "within_limit": true
+    },
+    "expected_verification_results": {
+      "chars": 261,
+      "limit": 500,
+      "remaining": 239,
+      "within_limit": true
+    }
+  },
+  "evidence": [
+    {
+      "kind": "GitHub Repository",
+      "url": "https://github.com/ytao7420-cmyk/licensegate"
+    },
+    {
+      "kind": "Website",
+      "url": "https://licensegate.vercel.app"
+    },
+    {
+      "kind": "Contract explorer",
+      "url": "https://explorer-studio.genlayer.com/address/0xe2c275f3078F48099c749Bedd00ef68F0046c296"
+    }
+  ],
+  "warnings": [
+    "Do not modify or resubmit Witnessboard, ReleaseProof, or git-escrow-court.",
+    "Keep the not-legal-advice disclaimer.",
+    "Confirm the GitHub repository is public on main before submitting."
+  ]
+}

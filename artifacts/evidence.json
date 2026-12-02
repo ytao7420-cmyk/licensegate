@@ -1,0 +1,435 @@
+{
+  "verifiedAt": "2026-12-02 10:40:17 (Asia/Shanghai, UTC+8)",
+  "note": "On-chain read-back after adjudicate transactions reached FINALIZED / MAJORITY_AGREE. The stored verdict is the comparative consensus result, not a license-name matrix.",
+  "contractAddress": "0xe2c275f3078F48099c749Bedd00ef68F0046c296",
+  "chainId": 61999,
+  "readback": {
+    "get_owner": "0xcd1dabf73cc80edee8ba664c34a5d636b6e407f9",
+    "case_count": 2,
+    "list_case_ids": [
+      "lg-1",
+      "lg-2"
+    ],
+    "lg-1": {
+      "status": "SETTLED",
+      "verdict": "COMPATIBLE",
+      "base_license_url": "https://spdx.org/licenses/MIT.html",
+      "candidate_license_url": "https://spdx.org/licenses/Apache-2.0.html",
+      "rationale": "Both MIT and Apache\u20112.0 are permissive licenses; MIT only requires preserving its notice, while Apache\u20112.0 adds a requirement to retain its license and notices. These conditions can be met when statically linking the Apache\u20112.0 library into a proprietary SaaS, so the licenses are compatible."
+    },
+    "lg-2": {
+      "status": "SETTLED",
+      "verdict": "INCOMPATIBLE",
+      "base_license_url": "https://spdx.org/licenses/MIT.html",
+      "candidate_license_url": "https://spdx.org/licenses/GPL-3.0-only.html",
+      "rationale": "Static linking a GPL-3.0-only library into a proprietary, closed-source product creates a combined work that falls under the copyleft requirements of the GPL, conflicting with the desire to keep the application source private."
+    }
+  },
+  "transactions": {
+    "deploy": {
+      "hash": "0x0f190cf63739d6b5b56e4cc5b250ec5ba8a54fad0cdca6c0e0e983f8ad048ea5",
+      "statusName": "FINALIZED",
+      "result_name": "MAJORITY_AGREE",
+      "last_round_result": 1,
+      "validator_votes_name": [
+        "AGREE",
+        "IDLE",
+        "AGREE",
+        "AGREE",
+        "AGREE"
+      ],
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "sender": "0xcd1DabF73cC80EDeE8BA664c34A5d636b6e407f9",
+      "recipient": "0xe2c275f3078F48099c749Bedd00ef68F0046c296",
+      "execution_results": [
+        {
+          "path": "consensus_data.validators.0",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.2",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.3",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.leader_receipt.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_data.leader_receipt.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.0",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.2",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.3",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        }
+      ]
+    },
+    "open1": {
+      "hash": "0x289882fc35086b4e52018ecc70a4465f263d991ff2c7f83b2bfbe702085aaf66",
+      "statusName": "FINALIZED",
+      "result_name": "MAJORITY_AGREE",
+      "last_round_result": 1,
+      "validator_votes_name": [
+        "AGREE",
+        "IDLE",
+        "AGREE",
+        "AGREE",
+        "AGREE"
+      ],
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "sender": "0xcd1DabF73cC80EDeE8BA664c34A5d636b6e407f9",
+      "recipient": "0xe2c275f3078F48099c749Bedd00ef68F0046c296",
+      "execution_results": [
+        {
+          "path": "consensus_data.validators.0",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.2",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.3",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.leader_receipt.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_data.leader_receipt.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.0",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.2",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.3",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        }
+      ]
+    },
+    "open2": {
+      "hash": "0x76151cb49a22c64227db56df3b992fe32e4fb47654c9d640d53fc88060910825",
+      "statusName": "FINALIZED",
+      "result_name": "MAJORITY_AGREE",
+      "last_round_result": 1,
+      "validator_votes_name": [
+        "AGREE",
+        "AGREE",
+        "AGREE",
+        "AGREE",
+        "IDLE"
+      ],
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "sender": "0xcd1DabF73cC80EDeE8BA664c34A5d636b6e407f9",
+      "recipient": "0xe2c275f3078F48099c749Bedd00ef68F0046c296",
+      "execution_results": [
+        {
+          "path": "consensus_data.validators.0",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.2",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.3",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.leader_receipt.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_data.leader_receipt.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.0",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.2",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.3",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        }
+      ]
+    },
+    "adj1": {
+      "hash": "0x12da7a3612c09222b6081d7b8dbcc024f6d8b1281f5eca52b5fa6d97edf234c4",
+      "statusName": "FINALIZED",
+      "result_name": "MAJORITY_AGREE",
+      "last_round_result": 1,
+      "validator_votes_name": [
+        "AGREE",
+        "AGREE",
+        "IDLE",
+        "IDLE",
+        "AGREE"
+      ],
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "sender": "0xcd1DabF73cC80EDeE8BA664c34A5d636b6e407f9",
+      "recipient": "0xe2c275f3078F48099c749Bedd00ef68F0046c296",
+      "execution_results": [
+        {
+          "path": "consensus_data.validators.0",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.1",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.2",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.3",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.leader_receipt.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_data.leader_receipt.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.0",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.1",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.2",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.3",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        }
+      ]
+    },
+    "adj2": {
+      "hash": "0x23ed3f536e09e72fe528a7b86677e08e67cbe5e5054142e7c072e18d48e92fc5",
+      "statusName": "FINALIZED",
+      "result_name": "MAJORITY_AGREE",
+      "last_round_result": 1,
+      "validator_votes_name": [
+        "AGREE",
+        "AGREE",
+        "AGREE",
+        "DISAGREE",
+        "IDLE"
+      ],
+      "lifecycle": {
+        "state": "finalized",
+        "outcome": "accepted"
+      },
+      "sender": "0xcd1DabF73cC80EDeE8BA664c34A5d636b6e407f9",
+      "recipient": "0xe2c275f3078F48099c749Bedd00ef68F0046c296",
+      "execution_results": [
+        {
+          "path": "consensus_data.validators.0",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.2",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.validators.3",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_data.leader_receipt.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_data.leader_receipt.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.0",
+          "execution_result": "SUCCESS",
+          "mode": "leader"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.leader_result.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.0",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.1",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.2",
+          "execution_result": "SUCCESS",
+          "mode": "validator"
+        },
+        {
+          "path": "consensus_history.consensus_results.0.validator_results.3",
+          "execution_result": "ERROR",
+          "mode": "validator"
+        }
+      ]
+    }
+  }
+}

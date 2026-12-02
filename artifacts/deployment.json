@@ -1,0 +1,55 @@
+{
+  "project": "LicenseGate",
+  "network": "studionet",
+  "chainId": 61999,
+  "rpc": "https://studio.genlayer.com/api",
+  "explorer": "https://explorer-studio.genlayer.com",
+  "contractAddress": "0xe2c275f3078F48099c749Bedd00ef68F0046c296",
+  "deploymentTx": "0x0f190cf63739d6b5b56e4cc5b250ec5ba8a54fad0cdca6c0e0e983f8ad048ea5",
+  "deploymentStatus": {
+    "statusName": "FINALIZED",
+    "result_name": "MAJORITY_AGREE",
+    "lifecycle": {
+      "state": "finalized",
+      "outcome": "accepted"
+    },
+    "leader_execution_result": "SUCCESS"
+  },
+  "deployer": "0xcd1DabF73cC80EDeE8BA664c34A5d636b6e407f9",
+  "contractSourceSha256": "0bcc7a5e0fecedf9a6134013096fe90cedbd75dc48915aa053fd9a7d463250e7",
+  "verifiedAt": "2026-12-02 10:40:17 (Asia/Shanghai, UTC+8)",
+  "cases": [
+    {
+      "id": "lg-1",
+      "openTx": "0x289882fc35086b4e52018ecc70a4465f263d991ff2c7f83b2bfbe702085aaf66",
+      "openStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "adjudicateTx": "0x12da7a3612c09222b6081d7b8dbcc024f6d8b1281f5eca52b5fa6d97edf234c4",
+      "adjudicateStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "votes": [
+        "AGREE",
+        "AGREE",
+        "IDLE",
+        "IDLE",
+        "AGREE"
+      ],
+      "status": "SETTLED",
+      "verdict": "COMPATIBLE"
+    },
+    {
+      "id": "lg-2",
+      "openTx": "0x76151cb49a22c64227db56df3b992fe32e4fb47654c9d640d53fc88060910825",
+      "openStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "adjudicateTx": "0x23ed3f536e09e72fe528a7b86677e08e67cbe5e5054142e7c072e18d48e92fc5",
+      "adjudicateStatus": "FINALIZED / MAJORITY_AGREE / leader SUCCESS",
+      "votes": [
+        "AGREE",
+        "AGREE",
+        "AGREE",
+        "DISAGREE",
+        "IDLE"
+      ],
+      "status": "SETTLED",
+      "verdict": "INCOMPATIBLE"
+    }
+  ]
+}
